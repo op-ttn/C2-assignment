@@ -1,0 +1,12 @@
+node_modules
+dist
+.git
+.env
+.keys.local
+.logs
+.cache
+sample_docs
+tests
+docs
+*.md
+!README.md

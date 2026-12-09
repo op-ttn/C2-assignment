@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+.keys.local
+.logs/
+*.log
+.DS_Store
+coverage/
+.cache/
