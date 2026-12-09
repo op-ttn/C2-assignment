@@ -42,9 +42,13 @@ export function createApp(deps: AppDeps = {}): Express {
 
   const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
     // Malformed JSON or oversized bodies are the client's fault; everything else is a generic 500.
-    const status = typeof err?.status === 'number' && err.status >= 400 && err.status < 500 ? err.status : 500;
+    const status =
+      typeof err?.status === 'number' && err.status >= 400 && err.status < 500 ? err.status : 500;
     if (status === 500) {
-      getLogger().error({ err: err instanceof Error ? err.message : String(err) }, 'Unhandled error');
+      getLogger().error(
+        { err: err instanceof Error ? err.message : String(err) },
+        'Unhandled error',
+      );
     }
     res.status(status).json({ error: status === 500 ? 'internal_error' : 'invalid_request' });
   };

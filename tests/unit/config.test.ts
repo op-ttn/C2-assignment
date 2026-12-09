@@ -7,7 +7,11 @@ describe('loadConfig', () => {
   it('defaults to Ollama for chat and embeddings and needs no API keys', () => {
     const config = loadConfig(base);
     expect(config.llm).toEqual({ provider: 'ollama', model: 'llama3.1:8b' });
-    expect(config.embedding).toEqual({ provider: 'ollama', model: 'nomic-embed-text', dimensions: 768 });
+    expect(config.embedding).toEqual({
+      provider: 'ollama',
+      model: 'nomic-embed-text',
+      dimensions: 768,
+    });
     expect(embeddingModelId(config)).toBe('ollama:nomic-embed-text');
     expect(config.port).toBe(3000);
   });
@@ -24,7 +28,9 @@ describe('loadConfig', () => {
 
   it('requires OPENAI_API_KEY when LLM_PROVIDER=openai', () => {
     expect(() => loadConfig({ ...base, LLM_PROVIDER: 'openai' })).toThrow(/OPENAI_API_KEY/);
-    expect(loadConfig({ ...base, LLM_PROVIDER: 'openai', OPENAI_API_KEY: 'x' }).llm.provider).toBe('openai');
+    expect(loadConfig({ ...base, LLM_PROVIDER: 'openai', OPENAI_API_KEY: 'x' }).llm.provider).toBe(
+      'openai',
+    );
   });
 
   it('requires ANTHROPIC_API_KEY when LLM_PROVIDER=claude', () => {
@@ -33,7 +39,12 @@ describe('loadConfig', () => {
 
   it('explains that Claude cannot be the embedding provider', () => {
     expect(() =>
-      loadConfig({ ...base, LLM_PROVIDER: 'claude', ANTHROPIC_API_KEY: 'x', EMBEDDING_PROVIDER: 'claude' }),
+      loadConfig({
+        ...base,
+        LLM_PROVIDER: 'claude',
+        ANTHROPIC_API_KEY: 'x',
+        EMBEDDING_PROVIDER: 'claude',
+      }),
     ).toThrow(/no embeddings API/);
   });
 

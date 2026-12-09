@@ -13,14 +13,20 @@ const schema = z.object({
   ),
   DATABASE_URL: z.string().min(1, 'DATABASE_URL is required'),
 
-  LLM_PROVIDER: z.preprocess(blankToUndefined, z.enum(['ollama', 'openai', 'claude']).default('ollama')),
+  LLM_PROVIDER: z.preprocess(
+    blankToUndefined,
+    z.enum(['ollama', 'openai', 'claude']).default('ollama'),
+  ),
   LLM_MODEL: optionalString,
   EMBEDDING_PROVIDER: z.preprocess(
     blankToUndefined,
     z.enum(['ollama', 'openai', 'claude']).default('ollama'),
   ),
   EMBEDDING_MODEL: optionalString,
-  EMBEDDING_DIMENSIONS: z.preprocess(blankToUndefined, z.coerce.number().int().positive().default(768)),
+  EMBEDDING_DIMENSIONS: z.preprocess(
+    blankToUndefined,
+    z.coerce.number().int().positive().default(768),
+  ),
 
   OLLAMA_BASE_URL: z.preprocess(blankToUndefined, z.string().default('http://localhost:11434')),
   OPENAI_API_KEY: optionalString,
@@ -28,9 +34,15 @@ const schema = z.object({
 
   VECTOR_TOP_K: z.preprocess(blankToUndefined, z.coerce.number().int().positive().default(20)),
   RERANK_TOP_N: z.preprocess(blankToUndefined, z.coerce.number().int().positive().default(5)),
-  MIN_RELEVANCE: z.preprocess(blankToUndefined, z.coerce.number().min(0).max(1).default(0.3)),
-  BORDERLINE_RELEVANCE: z.preprocess(blankToUndefined, z.coerce.number().min(0).max(1).default(0.5)),
-  CHUNK_MAX_HEADING_LEVEL: z.preprocess(blankToUndefined, z.coerce.number().int().min(2).max(3).default(3)),
+  MIN_RELEVANCE: z.preprocess(blankToUndefined, z.coerce.number().min(0).max(1).default(0.5)),
+  BORDERLINE_RELEVANCE: z.preprocess(
+    blankToUndefined,
+    z.coerce.number().min(0).max(1).default(0.8),
+  ),
+  CHUNK_MAX_HEADING_LEVEL: z.preprocess(
+    blankToUndefined,
+    z.coerce.number().int().min(2).max(3).default(3),
+  ),
 });
 
 const DEFAULT_LLM_MODEL = {
@@ -53,7 +65,12 @@ export interface AppConfig {
   ollamaBaseUrl: string;
   openaiApiKey?: string;
   anthropicApiKey?: string;
-  retrieval: { vectorTopK: number; rerankTopN: number; minRelevance: number; borderlineRelevance: number };
+  retrieval: {
+    vectorTopK: number;
+    rerankTopN: number;
+    minRelevance: number;
+    borderlineRelevance: number;
+  };
   chunkMaxHeadingLevel: 2 | 3;
 }
 
@@ -79,7 +96,9 @@ export function loadConfig(env: Record<string, string | undefined>): AppConfig {
     throw new ConfigError('Invalid configuration: LLM_PROVIDER=claude requires ANTHROPIC_API_KEY.');
   }
   if (e.EMBEDDING_PROVIDER === 'openai' && !e.OPENAI_API_KEY) {
-    throw new ConfigError('Invalid configuration: EMBEDDING_PROVIDER=openai requires OPENAI_API_KEY.');
+    throw new ConfigError(
+      'Invalid configuration: EMBEDDING_PROVIDER=openai requires OPENAI_API_KEY.',
+    );
   }
   if (e.BORDERLINE_RELEVANCE < e.MIN_RELEVANCE) {
     throw new ConfigError('Invalid configuration: BORDERLINE_RELEVANCE must be >= MIN_RELEVANCE.');

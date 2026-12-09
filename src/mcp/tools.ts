@@ -17,7 +17,10 @@ export const sectionInput = {
   section_id: z.string().trim().min(1).max(200),
 };
 
-export async function searchKnowledgeTool(auth: AuthContext, args: { query: string }): Promise<CallToolResult> {
+export async function searchKnowledgeTool(
+  auth: AuthContext,
+  args: { query: string },
+): Promise<CallToolResult> {
   const hits = await withAudit(
     { channel: 'mcp', tool: 'search_knowledge', auth, query: args.query },
     () => searchKnowledge(auth, args.query),
@@ -44,7 +47,12 @@ export async function getDocumentSectionTool(
   args: { doc_id: string; section_id: string },
 ): Promise<CallToolResult> {
   const section = await withAudit(
-    { channel: 'mcp', tool: 'get_document_section', auth, query: `${args.doc_id}#${args.section_id}` },
+    {
+      channel: 'mcp',
+      tool: 'get_document_section',
+      auth,
+      query: `${args.doc_id}#${args.section_id}`,
+    },
     () => getDocumentSection(auth, args.doc_id, args.section_id),
     (r) => ({ outcome: r ? 'ok' : 'no_results', resultCount: r ? 1 : 0 }),
   );
@@ -68,7 +76,13 @@ export async function listSourcesTool(auth: AuthContext): Promise<CallToolResult
     (r) => ({ outcome: r.length ? 'ok' : 'no_results', resultCount: r.length }),
   );
   return json(
-    sources.map((s) => ({ doc_id: s.docId, title: s.title, team: s.team, version: s.version, date: s.date })),
+    sources.map((s) => ({
+      doc_id: s.docId,
+      title: s.title,
+      team: s.team,
+      version: s.version,
+      date: s.date,
+    })),
   );
 }
 

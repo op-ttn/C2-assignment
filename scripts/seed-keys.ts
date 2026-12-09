@@ -32,7 +32,7 @@ export async function seedKeys(
   }
   if (opts.rotate) {
     await pool.query(
-      "UPDATE api_keys SET revoked_at = now() WHERE label = ANY($1) AND revoked_at IS NULL",
+      'UPDATE api_keys SET revoked_at = now() WHERE label = ANY($1) AND revoked_at IS NULL',
       [SEED_LABELS],
     );
   }
@@ -46,7 +46,9 @@ export async function seedKeys(
   const body = Object.entries(keys)
     .map(([k, v]) => `${k}=${v}`)
     .join('\n');
-  writeFileSync(keysFile, `# Generated API keys. Never commit this file.\n${body}\n`, { mode: 0o600 });
+  writeFileSync(keysFile, `# Generated API keys. Never commit this file.\n${body}\n`, {
+    mode: 0o600,
+  });
   return { created: true, keys };
 }
 
@@ -72,7 +74,9 @@ async function main(): Promise<void> {
     );
     return;
   }
-  console.log(`Created API keys. Raw values were written to ${KEYS_FILE} (gitignored). Showing once:`);
+  console.log(
+    `Created API keys. Raw values were written to ${KEYS_FILE} (gitignored). Showing once:`,
+  );
   for (const [name, value] of Object.entries(result.keys)) console.log(`  ${name}=${value}`);
 }
 

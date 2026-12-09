@@ -26,7 +26,7 @@ Rules:
 - First copy the exact sentence from the context that states the requested fact into "evidence".
 - The evidence must contain the specific fact the question asks for (a number, name, rule or condition). A sentence that only mentions the topic, or says where to find the information, does NOT answer the question.
 - If can_answer is false, return {"can_answer": false, "evidence": "", "answer": "", "citations": []}.
-- Be concise. Include exact numbers and conditions from the context.
+- Answer in one or two complete sentences. Restate every number, unit and condition from the evidence sentence, not just one of them.
 - List the labels (such as "C1") of the chunks you used in "citations".
 
 Example 1

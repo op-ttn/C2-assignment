@@ -1,7 +1,6 @@
 // Fixed messages. They never contain the requested ID, title, team or any document text,
 // so "restricted" and "missing" are indistinguishable to the caller.
-export const IDK_MESSAGE =
-  "I don't know. I could not find this in the documents available to you.";
+export const IDK_MESSAGE = "I don't know. I could not find this in the documents available to you.";
 
 export const NOT_FOUND_MESSAGE = 'Not found. No matching content is available to you.';
 

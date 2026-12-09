@@ -2,7 +2,13 @@ import { allowedDocTeams } from '../auth/teams.js';
 import { getConfig } from '../config/env.js';
 import { getPool } from '../db/pool.js';
 import { retrieveRanked } from '../retrieval/retrieve.js';
-import type { AuthContext, DocTeam, SearchHit, SectionResult, SourceInfo } from '../shared/types.js';
+import type {
+  AuthContext,
+  DocTeam,
+  SearchHit,
+  SectionResult,
+  SourceInfo,
+} from '../shared/types.js';
 
 /**
  * The only place that reads knowledge on behalf of a caller. REST, MCP and the agent all come

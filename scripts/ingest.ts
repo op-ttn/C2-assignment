@@ -25,7 +25,10 @@ async function main(): Promise<void> {
   const perTeam = await pool.query(
     'SELECT team, count(*)::int AS chunks FROM chunks WHERE is_latest GROUP BY team ORDER BY team',
   );
-  console.log('Latest chunks per team:', perTeam.rows.map((r) => `${r.team}=${r.chunks}`).join(', '));
+  console.log(
+    'Latest chunks per team:',
+    perTeam.rows.map((r) => `${r.team}=${r.chunks}`).join(', '),
+  );
   const perDoc = await pool.query(
     `SELECT d.doc_id, d.version, d.is_latest, count(c.id)::int AS chunks
        FROM documents d LEFT JOIN chunks c USING (doc_id, version)

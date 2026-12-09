@@ -17,8 +17,12 @@ describe('provider factory', () => {
   });
 
   it('switches adapter by name', async () => {
-    expect((await loadProvider('openai', config)).getChatModel().constructor.name).toBe('ChatOpenAI');
-    expect((await loadProvider('claude', config)).getChatModel().constructor.name).toBe('ChatAnthropic');
+    expect((await loadProvider('openai', config)).getChatModel().constructor.name).toBe(
+      'ChatOpenAI',
+    );
+    expect((await loadProvider('claude', config)).getChatModel().constructor.name).toBe(
+      'ChatAnthropic',
+    );
   });
 
   it('chat-only Claude refuses to provide embeddings', async () => {

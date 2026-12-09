@@ -71,6 +71,9 @@ export function chunkMarkdown(body: string, maxLevel: 2 | 3 = 3): Chunk[] {
 }
 
 /** Text that is embedded: heading context helps retrieval, the stored content stays clean. */
-export function embeddingInput(docTitle: string, chunk: Pick<Chunk, 'sectionPath' | 'content'>): string {
+export function embeddingInput(
+  docTitle: string,
+  chunk: Pick<Chunk, 'sectionPath' | 'content'>,
+): string {
   return `${docTitle} > ${chunk.sectionPath}\n${chunk.content}`;
 }

@@ -4,7 +4,8 @@ import { fileURLToPath } from 'node:url';
 import type pg from 'pg';
 import { closePool, getPool } from '../src/db/pool.js';
 
-const migrationsDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../db/migrations');
+// Relative to the working directory (the project root locally, /app in Docker).
+const migrationsDir = path.resolve('db/migrations');
 
 /** Runs every .sql file in db/migrations in name order. All files are idempotent. */
 export async function runMigrations(pool: pg.Pool = getPool()): Promise<string[]> {

@@ -13,10 +13,12 @@ export function sigmoid(x: number): number {
 
 /** Local cross-encoder: reads (question, passage) together and scores how well it answers. */
 export class CrossEncoderReranker implements Reranker {
-  private loading: Promise<{
-    tokenizer: Awaited<ReturnType<typeof loadTokenizer>>;
-    model: Awaited<ReturnType<typeof loadModel>>;
-  }> | undefined;
+  private loading:
+    | Promise<{
+        tokenizer: Awaited<ReturnType<typeof loadTokenizer>>;
+        model: Awaited<ReturnType<typeof loadModel>>;
+      }>
+    | undefined;
 
   /** Load once, reuse for every request. Call at startup to avoid a slow first query. */
   load() {

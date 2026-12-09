@@ -26,9 +26,14 @@ export const mcpPostHandler: RequestHandler = async (req: Request, res: Response
     await server.connect(transport);
     await transport.handleRequest(req, res, req.body);
   } catch (err) {
-    getLogger().error({ err: err instanceof Error ? err.message : String(err) }, 'MCP request failed');
+    getLogger().error(
+      { err: err instanceof Error ? err.message : String(err) },
+      'MCP request failed',
+    );
     if (!res.headersSent) {
-      res.status(500).json({ jsonrpc: '2.0', error: { code: -32603, message: 'Internal error' }, id: null });
+      res
+        .status(500)
+        .json({ jsonrpc: '2.0', error: { code: -32603, message: 'Internal error' }, id: null });
     }
   }
 };

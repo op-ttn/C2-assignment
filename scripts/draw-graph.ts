@@ -29,7 +29,9 @@ async function main(): Promise<void> {
     writeFileSync('docs/graph.png', Buffer.from(await png.arrayBuffer()));
     console.log('Wrote docs/graph.png');
   } catch (err) {
-    console.log(`PNG export skipped (needs network access to mermaid.ink): ${(err as Error).message}`);
+    console.log(
+      `PNG export skipped (needs network access to mermaid.ink): ${(err as Error).message}`,
+    );
   }
 }
 

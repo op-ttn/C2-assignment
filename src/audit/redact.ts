@@ -13,5 +13,7 @@ export function redactQuery(query: string | undefined | null): string | null {
     .replace(/\b(sk|pk|key|token)[-_][A-Za-z0-9_-]{8,}/gi, REDACTED)
     // Any long unbroken random-looking token.
     .replace(/\b[A-Za-z0-9_-]{24,}\b/g, REDACTED);
-  return cleaned.length > MAX_AUDIT_QUERY_LENGTH ? `${cleaned.slice(0, MAX_AUDIT_QUERY_LENGTH)}…` : cleaned;
+  return cleaned.length > MAX_AUDIT_QUERY_LENGTH
+    ? `${cleaned.slice(0, MAX_AUDIT_QUERY_LENGTH)}…`
+    : cleaned;
 }

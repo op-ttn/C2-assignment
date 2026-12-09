@@ -5,7 +5,11 @@ import type { AgentStateType } from '../state.js';
 const words = (text: string) => text.toLowerCase().match(/[a-z0-9]+/g) ?? [];
 
 /** True when most words of the quoted evidence really occur in the chunk it is attributed to. */
-export function evidenceSupported(evidence: string, chunkContent: string, threshold = 0.8): boolean {
+export function evidenceSupported(
+  evidence: string,
+  chunkContent: string,
+  threshold = 0.8,
+): boolean {
   const quoted = words(evidence);
   if (quoted.length === 0) return false;
   const available = new Set(words(chunkContent));

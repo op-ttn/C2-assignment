@@ -30,12 +30,20 @@ export function buildGraph(deps: AgentDeps = defaultDeps()) {
     .addNode('idk', idkNode())
     .addNode('done', doneNode())
     .addEdge(START, 'classify')
-    .addConditionalEdges('classify', (s) => (s.route === 'knowledge_question' ? 'retrieve' : 'refuse'), {
-      retrieve: 'retrieve',
-      refuse: 'refuse',
-    })
+    .addConditionalEdges(
+      'classify',
+      (s) => (s.route === 'knowledge_question' ? 'retrieve' : 'refuse'),
+      {
+        retrieve: 'retrieve',
+        refuse: 'refuse',
+      },
+    )
     .addEdge('retrieve', 'grade')
-    .addConditionalEdges('grade', afterGrade, { generate: 'generate', rewrite: 'rewrite', idk: 'idk' })
+    .addConditionalEdges('grade', afterGrade, {
+      generate: 'generate',
+      rewrite: 'rewrite',
+      idk: 'idk',
+    })
     .addEdge('rewrite', 'retrieve')
     .addEdge('generate', 'verify')
     .addConditionalEdges('verify', afterVerify, { done: 'done', idk: 'idk' })

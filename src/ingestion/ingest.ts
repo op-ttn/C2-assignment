@@ -56,8 +56,14 @@ async function refreshLatestFlags(pool: pg.Pool): Promise<void> {
   try {
     await client.query('BEGIN');
     for (const [docId, version] of latest) {
-      await client.query('UPDATE documents SET is_latest = (version = $2) WHERE doc_id = $1', [docId, version]);
-      await client.query('UPDATE chunks SET is_latest = (version = $2) WHERE doc_id = $1', [docId, version]);
+      await client.query('UPDATE documents SET is_latest = (version = $2) WHERE doc_id = $1', [
+        docId,
+        version,
+      ]);
+      await client.query('UPDATE chunks SET is_latest = (version = $2) WHERE doc_id = $1', [
+        docId,
+        version,
+      ]);
     }
     await client.query('COMMIT');
   } catch (err) {
@@ -111,7 +117,10 @@ export async function ingestAll(opts: IngestOptions = {}): Promise<IngestSummary
     try {
       await client.query('BEGIN');
       // Cascades to the document's chunks.
-      await client.query('DELETE FROM documents WHERE doc_id = $1 AND version = $2', [meta.doc_id, meta.version]);
+      await client.query('DELETE FROM documents WHERE doc_id = $1 AND version = $2', [
+        meta.doc_id,
+        meta.version,
+      ]);
       await client.query(
         `INSERT INTO documents (doc_id, version, title, team, doc_date, status, is_latest, source_path, content_hash)
          VALUES ($1, $2, $3, $4, $5, $6, FALSE, $7, $8)`,

@@ -32,7 +32,10 @@ export async function writeAudit(entry: AuditEntry, pool: pg.Pool = getPool()): 
       ],
     );
   } catch (err) {
-    getLogger().error({ err: err instanceof Error ? err.message : String(err) }, 'Failed to write audit row');
+    getLogger().error(
+      { err: err instanceof Error ? err.message : String(err) },
+      'Failed to write audit row',
+    );
   }
 }
 

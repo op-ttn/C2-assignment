@@ -9,7 +9,9 @@ export async function stackAvailable(opts: { needLlm?: boolean } = {}): Promise<
     const { rows } = await getPool().query('SELECT count(*)::int AS n FROM chunks');
     if (!rows[0] || rows[0].n === 0) return false;
     if (opts.needLlm) {
-      const res = await fetch(`${getConfig().ollamaBaseUrl}/api/tags`, { signal: AbortSignal.timeout(2000) });
+      const res = await fetch(`${getConfig().ollamaBaseUrl}/api/tags`, {
+        signal: AbortSignal.timeout(2000),
+      });
       if (!res.ok) return false;
     }
     return true;

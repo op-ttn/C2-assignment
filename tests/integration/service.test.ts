@@ -1,7 +1,11 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { verifyApiKey } from '../../src/auth/apiKeys.js';
 import { closePool, getPool } from '../../src/db/pool.js';
-import { getDocumentSection, listSources, searchKnowledge } from '../../src/services/knowledgeService.js';
+import {
+  getDocumentSection,
+  listSources,
+  searchKnowledge,
+} from '../../src/services/knowledgeService.js';
 import type { AuthContext } from '../../src/shared/types.js';
 import { createTestKeys, deleteTestKeys, stackAvailable, type TestKeys } from '../helpers/stack.js';
 
@@ -35,7 +39,9 @@ describe.skipIf(!ready)('knowledge service (needs Postgres + Ollama + ingested d
   });
 
   it('stores only hashes, never raw keys', async () => {
-    const { rows } = await getPool().query('SELECT key_hash FROM api_keys WHERE key_hash = $1', [keys.hr]);
+    const { rows } = await getPool().query('SELECT key_hash FROM api_keys WHERE key_hash = $1', [
+      keys.hr,
+    ]);
     expect(rows).toHaveLength(0);
   });
 
@@ -79,7 +85,9 @@ describe.skipIf(!ready)('knowledge service (needs Postgres + Ollama + ingested d
     expect(restricted).toBeNull();
     expect(missing).toBeNull();
     expect(await getDocumentSection(hr, 'hr-salary-bands', 'band-structure')).not.toBeNull();
-    expect(await getDocumentSection(hr, 'hr-leave-policy', 'annual-leave')).toMatchObject({ version: '2.0' });
+    expect(await getDocumentSection(hr, 'hr-leave-policy', 'annual-leave')).toMatchObject({
+      version: '2.0',
+    });
   });
 
   it('lists exactly the documents each team may see (latest versions only)', async () => {
@@ -89,6 +97,8 @@ describe.skipIf(!ready)('knowledge service (needs Postgres + Ollama + ingested d
     const hrIds = await ids(hr);
     expect(hrIds).toHaveLength(8);
     expect(hrIds.filter((d) => d === 'hr-leave-policy')).toHaveLength(1);
-    expect((await ids(general)).some((d) => d.startsWith('hr-') || d.startsWith('finance-'))).toBe(false);
+    expect((await ids(general)).some((d) => d.startsWith('hr-') || d.startsWith('finance-'))).toBe(
+      false,
+    );
   });
 });
